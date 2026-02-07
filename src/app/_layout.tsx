@@ -43,15 +43,29 @@ function WebTabsLayout() {
       <WebTabs.Screen
         name="index"
         options={{
-          title: "Home",
-          tabBarIcon: (props) => <MaterialIcons {...props} name="home" />,
+          title: "Dashboard",
+          tabBarIcon: (props) => <MaterialIcons {...props} name="dashboard" />,
         }}
       />
       <WebTabs.Screen
-        name="info"
+        name="water"
         options={{
-          title: "Info",
-          tabBarIcon: (props) => <MaterialIcons {...props} name="info" />,
+          title: "Water",
+          tabBarIcon: (props) => <MaterialIcons {...props} name="local-drink" />,
+        }}
+      />
+      <WebTabs.Screen
+        name="activity"
+        options={{
+          title: "Activity",
+          tabBarIcon: (props) => <MaterialIcons {...props} name="directions-walk" />,
+        }}
+      />
+      <WebTabs.Screen
+        name="profile"
+        options={{
+          title: "Profile",
+          tabBarIcon: (props) => <MaterialIcons {...props} name="person" />,
         }}
       />
     </WebTabs>
@@ -62,23 +76,45 @@ function NativeTabsLayout() {
   return (
     <NativeTabs>
       <NativeTabs.Trigger name="index">
-        <NativeTabs.Trigger.Label>Home</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Label>Dashboard</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon
           {...Platform.select({
-            ios: { sf: { default: "house", selected: "house.fill" } },
+            ios: { sf: { default: "chart.bar.fill", selected: "chart.bar.fill" } },
             default: {
-              src: <NativeTabs.Trigger.VectorIcon family={MaterialIcons} name="home" />,
+              src: <NativeTabs.Trigger.VectorIcon family={MaterialIcons} name="dashboard" />,
             },
           })}
         />
       </NativeTabs.Trigger>
-      <NativeTabs.Trigger name="info">
-        <NativeTabs.Trigger.Label>Info</NativeTabs.Trigger.Label>
+      <NativeTabs.Trigger name="water">
+        <NativeTabs.Trigger.Label>Water</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon
           {...Platform.select({
-            ios: { sf: "cursorarrow.rays" },
+            ios: { sf: "drop.fill" },
             default: {
-              src: <NativeTabs.Trigger.VectorIcon family={MaterialIcons} name="info" />,
+              src: <NativeTabs.Trigger.VectorIcon family={MaterialIcons} name="local-drink" />,
+            },
+          })}
+        />
+      </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="activity">
+        <NativeTabs.Trigger.Label>Activity</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon
+          {...Platform.select({
+            ios: { sf: "figure.walk" },
+            default: {
+              src: <NativeTabs.Trigger.VectorIcon family={MaterialIcons} name="directions-walk" />,
+            },
+          })}
+        />
+      </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="profile">
+        <NativeTabs.Trigger.Label>Profile</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon
+          {...Platform.select({
+            ios: { sf: "person.fill" },
+            default: {
+              src: <NativeTabs.Trigger.VectorIcon family={MaterialIcons} name="person" />,
             },
           })}
         />
